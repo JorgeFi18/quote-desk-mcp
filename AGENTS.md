@@ -1,0 +1,49 @@
+# Quote Desk MCP
+
+MCP server that lets an AI client read a salesperson's quotes and submit them for approval, and never approve them.
+
+Scope: `docs/PRD.md`. Tasks and decisions: `docs/PLAN.md`. Versions and reasons: `docs/adr/`.
+
+## Commands
+Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
+
+| Command | What it does |
+|---|---|
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Run the server with reload |
+| `pnpm check` | Lint, type check, tests and build, in parallel |
+| `pnpm lint` / `pnpm format` | Check / fix with Biome |
+| `pnpm typecheck` | `tsc` with no output |
+| `pnpm test` / `pnpm test:unit` / `pnpm test:integration` | Vitest |
+| `pnpm build` then `pnpm start` | Compile to `dist/` and run it |
+| `docker compose up --build` | App and PostgreSQL |
+
+## Layout
+- `src/domain/`: approval rules and state transitions. No I/O.
+- `src/db/`: migrations, seed, repositories.
+- `src/auth/`: tokens and scopes.
+- `src/mcp/`: server, tools, error mapping.
+- `tests/unit/`, `tests/integration/`.
+
+## Code conventions
+- ESM. Relative imports include the `.ts` extension.
+- Only erasable TypeScript syntax: no `enum`, `namespace` or parameter properties (Node runs the sources directly).
+- Exact dependency versions.
+
+## Domain invariants
+- No tool can set a quote to `approved` or `rejected`.
+- Only `draft` can move to `pending_approval`.
+- Money is integer cents and discount is basis points. No floating point.
+- One pending approval request per quote; resubmitting returns the same one.
+
+## Security rules
+- Every query for quotes is scoped by salesperson ID.
+- Another salesperson's quote looks exactly like a missing one.
+- Raw exception messages, stack traces and SQL never reach the client.
+- Every submit attempt by an authenticated caller is audited. Never log or store tokens.
+- No secrets in the repository. Demo tokens and credentials are clearly fake.
+
+## Workflow
+- One task from `docs/PLAN.md` at a time; stop for review after each.
+- Do not commit, push or open pull requests: the owner does. Leave changes uncommitted.
+- New behavior needs tests, including the failure path. Update docs when behavior or setup changes.

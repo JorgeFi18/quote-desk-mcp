@@ -63,7 +63,7 @@ docs/{PRD.md,PLAN.md,ARCHITECTURE.md,adr/}
 
 ### T0. Technical decisions
 Depends on: none
-- [ ] Initial commit on `main` with the existing docs.
+- [x] Initial commit on `main` with the existing docs.
 - [x] ADR with exact pinned versions: Node, MCP SDK, MCP specification, PostgreSQL.
 - [x] ADR recording pnpm, Express, Kysely, Zod, Vitest and Biome, with reasons.
 - [x] Node version satisfies both the SDK and MCP Inspector.
@@ -72,16 +72,16 @@ Depends on: none
 
 ### T1. Scaffolding
 Depends on: T0
-- [ ] TypeScript strict mode, lint, format, test runner, folder layout.
-- [ ] Node pinned in `.nvmrc`, `engines`, Docker and CI. pnpm pinned with `packageManager`.
-- [ ] `docker compose up` starts app and PostgreSQL with healthchecks, bound to `127.0.0.1`.
+- [x] TypeScript strict mode, lint, format, test runner, folder layout.
+- [x] Node pinned in `.nvmrc`, `engines`, Docker and CI. pnpm pinned with `packageManager`.
+- [x] `docker compose up` starts app and PostgreSQL with healthchecks, bound to `127.0.0.1`.
 - [ ] CI runs lint, type check, tests and build as parallel jobs on every PR.
-- [ ] `.env.example`, `.gitignore`, `README.md` skeleton.
-- [ ] `AGENTS.md` written; every command in it has been run and works.
+- [x] `.env.example`, `.gitignore`, `README.md` skeleton.
+- [x] `AGENTS.md` written; every command in it has been run and works.
 - [ ] `CLAUDE.md` imports `AGENTS.md`; a new Claude Code session loads both.
-- [ ] Format and check hooks committed, each tested with a passing and a failing case.
-- [ ] `.env` read denial tested.
-- [ ] A clean clone installs and passes all checks.
+- [x] Format and check hooks committed, each tested with a passing and a failing case.
+- [x] `.env` read denial tested.
+- [x] A clean clone installs and passes all checks.
 
 ### T2. Data model and seed (AC 8)
 Depends on: T1

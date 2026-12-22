@@ -31,6 +31,7 @@ Source of truth for scope: `PRD.md`. "AC n" refers to its acceptance criteria.
 ### Audit
 - Every `submit_for_approval` call by an identified caller is audited, including invalid input and repeats.
 - Missing or invalid tokens get a 401 and a server log line, not an audit row.
+- A request whose `arguments` is not an object is a protocol error: the SDK rejects it before any tool runs, so it is not audited.
 
 ### Stack
 - Node 26 (>= 26.12.1), pnpm, TypeScript strict.
@@ -103,11 +104,11 @@ Depends on: T1
 
 ### T4. Server, auth and errors (AC 6)
 Depends on: T2
-- [ ] Spike first: invalid input reaches our code. The SDK validates before the handler, so wrap the schemas; fall back to a low-level `tools/call` handler.
-- [ ] MCP server over HTTP, reachable from both MCP Inspector and Claude Code.
-- [ ] Missing or invalid token is rejected with 401.
-- [ ] Token resolves to a salesperson and scopes.
-- [ ] One error format for every tool. Raw exception messages never reach the client; a test forces a database error to prove it.
+- [x] Spike first: invalid input reaches our code. The SDK validates before the handler, so wrap the schemas; fall back to a low-level `tools/call` handler.
+- [x] MCP server over HTTP, reachable from both MCP Inspector and Claude Code.
+- [x] Missing or invalid token is rejected with 401.
+- [x] Token resolves to a salesperson and scopes.
+- [x] One error format for every tool. Raw exception messages never reach the client; a test forces a database error to prove it.
 
 ### T5. Read tools (AC 1, 6)
 Depends on: T3, T4

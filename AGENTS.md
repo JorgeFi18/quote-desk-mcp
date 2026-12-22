@@ -39,6 +39,7 @@ Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
 - One pending approval request per quote; resubmitting returns the same one.
 
 ## Security rules
+- Define every tool with `defineTool` (`src/mcp/tool.ts`): it applies the scope check, the deferred input validation and the safe error format. Never call `server.registerTool` elsewhere.
 - Every query for quotes is scoped by salesperson ID.
 - Another salesperson's quote looks exactly like a missing one.
 - Raw exception messages, stack traces and SQL never reach the client.

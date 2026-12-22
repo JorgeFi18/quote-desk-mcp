@@ -10,7 +10,9 @@ Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
 | Command | What it does |
 |---|---|
 | `pnpm install` | Install dependencies |
+| `docker compose up -d db` | PostgreSQL only; needed by `dev`, `test` and `check` |
 | `pnpm dev` | Run the server with reload |
+| `pnpm db:reset` | Delete all local data and restore the demo state |
 | `pnpm check` | Lint, type check, tests and build, in parallel |
 | `pnpm lint` / `pnpm format` | Check / fix with Biome |
 | `pnpm typecheck` | `tsc` with no output |

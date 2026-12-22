@@ -75,24 +75,24 @@ Depends on: T0
 - [x] TypeScript strict mode, lint, format, test runner, folder layout.
 - [x] Node pinned in `.nvmrc`, `engines`, Docker and CI. pnpm pinned with `packageManager`.
 - [x] `docker compose up` starts app and PostgreSQL with healthchecks, bound to `127.0.0.1`.
-- [ ] CI runs lint, type check, tests and build as parallel jobs on every PR.
+- [x] CI runs lint, type check, tests and build as parallel jobs on every PR.
 - [x] `.env.example`, `.gitignore`, `README.md` skeleton.
 - [x] `AGENTS.md` written; every command in it has been run and works.
-- [ ] `CLAUDE.md` imports `AGENTS.md`; a new Claude Code session loads both.
+- [x] `CLAUDE.md` imports `AGENTS.md`; a new Claude Code session loads both.
 - [x] Format and check hooks committed, each tested with a passing and a failing case.
 - [x] `.env` read denial tested.
 - [x] A clean clone installs and passes all checks.
 
 ### T2. Data model and seed (AC 8)
 Depends on: T1
-- [ ] Tables: salespeople, customers, invoices, quotes, quote_items, approval_requests, audit_log, api_tokens.
-- [ ] Money in integer cents, discount in basis points. Items keep unit price and unit cost.
-- [ ] Partial unique index allows only one pending approval request per quote.
-- [ ] Approval requests store a snapshot of the violations at submission.
-- [ ] Audit log stores the requested quote ID as length-limited text without a foreign key; never tokens or raw input.
-- [ ] Tokens stored hashed. Demo tokens are clearly fake and documented.
-- [ ] Seed is repeatable and never overwrites existing rows; `pnpm db:reset` restores the demo state.
-- [ ] Seed covers two salespeople, one case per rule, one clean quote, every status, a token without `quotes:submit`, and the Acme quote at 18% discount.
+- [x] Tables: salespeople, customers, invoices, quotes, quote_items, approval_requests, audit_log, api_tokens.
+- [x] Money in integer cents, discount in basis points. Items keep unit price and unit cost.
+- [x] Partial unique index allows only one pending approval request per quote.
+- [x] Approval requests store a snapshot of the violations at submission.
+- [x] Audit log stores the requested quote ID as length-limited text without a foreign key; never tokens or raw input.
+- [x] Tokens stored hashed. Demo tokens are clearly fake and documented.
+- [x] Seed is repeatable and never overwrites existing rows; `pnpm db:reset` restores the demo state.
+- [x] Seed covers two salespeople, one case per rule, one clean quote, every status, a token without `quotes:submit`, and the Acme quote at 18% discount.
 
 ### T3. Domain rules
 Depends on: T1

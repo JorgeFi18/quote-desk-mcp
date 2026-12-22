@@ -62,8 +62,8 @@ describe("seed", () => {
     const first = await addQuote();
     await seed(test.db);
     const second = await addQuote();
-    expect(first.id).toBe(12);
-    expect(second.id).toBe(13);
+    expect(first.id).toBe(43);
+    expect(second.id).toBe(44);
   });
 
   it("is restored by a reset", async () => {
@@ -143,11 +143,8 @@ describe("seed", () => {
       .select(["quote_id", "status", "violations"])
       .orderBy("quote_id")
       .execute();
-    expect(requests.map((r) => [r.quote_id, r.status])).toEqual([
-      [6, "pending"],
-      [7, "approved"],
-      [8, "rejected"],
-    ]);
+    expect(requests.map((r) => r.quote_id)).toEqual([6, 7, 8, 27, 28, 29, 30, 31, 39, 40, 41]);
+    expect(requests.map((r) => r.status).slice(0, 3)).toEqual(["pending", "approved", "rejected"]);
     expect(requests[0]?.violations).toEqual([
       { rule: "discount_above_limit", actual: 2000, limit: 1500 },
     ]);

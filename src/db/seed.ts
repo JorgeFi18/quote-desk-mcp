@@ -4,14 +4,7 @@ import type { Database } from "./schema.ts";
 import * as data from "./seed-data.ts";
 
 const SEEDED_AT = "2026-12-01T12:00:00Z";
-const TABLES_WITH_FIXED_IDS = [
-  "salespeople",
-  "customers",
-  "invoices",
-  "quotes",
-  "quote_items",
-  "approval_requests",
-];
+const TABLES_WITH_FIXED_IDS = ["salespeople", "customers", "invoices", "quotes"];
 
 /** Inserts what is missing and leaves existing rows alone. */
 export async function seed(db: Kysely<Database>): Promise<void> {
@@ -37,10 +30,9 @@ export async function seed(db: Kysely<Database>): Promise<void> {
       .onConflict((c) => c.doNothing())
       .execute();
 
-    let itemId = 0;
-    let requestId = 0;
     for (const { items, violations, ...quote } of data.quotes) {
-      // Items and requests are only created together with their quote.
+      // Items and requests are only created together with their quote, with generated IDs: fixed
+      // ones could collide with rows the app created before the seed data grew.
       const inserted = await trx
         .insertInto("quotes")
         .values({ ...quote, created_at: SEEDED_AT, updated_at: SEEDED_AT })
@@ -48,14 +40,12 @@ export async function seed(db: Kysely<Database>): Promise<void> {
         .returning("id")
         .executeTakeFirst();
       const rows = items.map(([description, quantity, unit_price_cents, unit_cost_cents]) => ({
-        id: ++itemId,
         quote_id: quote.id,
         description,
         quantity,
         unit_price_cents,
         unit_cost_cents,
       }));
-      if (violations) requestId += 1;
       if (!inserted) continue;
 
       await trx.insertInto("quote_items").values(rows).execute();
@@ -63,7 +53,6 @@ export async function seed(db: Kysely<Database>): Promise<void> {
         await trx
           .insertInto("approval_requests")
           .values({
-            id: requestId,
             quote_id: quote.id,
             requested_by: quote.salesperson_id,
             status:

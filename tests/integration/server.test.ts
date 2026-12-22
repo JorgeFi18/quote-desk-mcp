@@ -109,7 +109,7 @@ describe("MCP server", () => {
   });
 
   it("accepts a server without tools", async () => {
-    const empty = await listen(createApp({ db: test.db }));
+    const empty = await listen(createApp({ db: test.db, tools: [] }));
     const client = new Client({ name: "test", version: "0" });
     const headers = { Authorization: `Bearer ${DEMO_TOKENS.alice}` };
     await client.connect(

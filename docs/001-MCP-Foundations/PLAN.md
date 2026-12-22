@@ -58,7 +58,10 @@ src/
   auth/     # tokens, scopes
   mcp/      # server, tools, error mapping
 tests/{unit,integration}/
-docs/{PRD.md,PLAN.md,ARCHITECTURE.md,adr/}
+docs/
+  ARCHITECTURE.md             # the whole project
+  001-MCP-Foundations/        # PRD.md, PLAN.md, adr/
+  002-MCP-Improvements/       # next version
 ```
 
 ## Tasks
@@ -123,14 +126,14 @@ Depends on: T3, T4
 
 ### T6. Submit and audit (AC 1-5, 7)
 Depends on: T5
-- [ ] `submit_for_approval` requires `quotes:submit` and ownership.
-- [ ] Quote row is locked; status change, approval request and audit entry share one transaction.
-- [ ] Business denials commit their audit row. Unexpected failures roll back, then write an `error` audit row separately.
-- [ ] Repeated and concurrent calls create one request.
-- [ ] A clean quote returns `NO_APPROVAL_REQUIRED`; approved and rejected quotes return `INVALID_STATUS`.
-- [ ] Each allowed or denied attempt writes exactly one audit row with the real reason.
-- [ ] Test proves no tool can reach `approved`.
-- [ ] `check-acceptance` skill written and run; every criterion covered so far has a test.
+- [x] `submit_for_approval` requires `quotes:submit` and ownership.
+- [x] Quote row is locked; status change, approval request and audit entry share one transaction.
+- [x] Business denials commit their audit row. Unexpected failures roll back, then write an `error` audit row separately.
+- [x] Repeated and concurrent calls create one request.
+- [x] A clean quote returns `NO_APPROVAL_REQUIRED`; approved and rejected quotes return `INVALID_STATUS`.
+- [x] Each allowed or denied attempt writes exactly one audit row with the real reason.
+- [x] Test proves no tool can reach `approved`.
+- [x] `check-acceptance` skill written and run; every criterion covered so far has a test.
 
 ### T7. Release (AC 8, 9)
 Depends on: T6

@@ -1,6 +1,6 @@
 import type { Kysely } from "kysely";
 import { z } from "zod";
-import { findQuote } from "../../db/repositories/quotes.ts";
+import { findQuote, quoteFacts } from "../../db/repositories/quotes.ts";
 import type { Database } from "../../db/schema.ts";
 import { evaluateQuote, utcDate } from "../../domain/rules.ts";
 import { decideSubmit } from "../../domain/submit.ts";
@@ -22,18 +22,7 @@ export const getQuoteTool = (db: Kysely<Database>) =>
       const quote = await findQuote(db, caller.salespersonId, quote_id);
       if (!quote) throw new ToolError("QUOTE_NOT_FOUND");
 
-      const evaluation = evaluateQuote(
-        {
-          discountBps: quote.discount_bps,
-          items: quote.items.map((item) => ({
-            quantity: item.quantity,
-            unitPriceCents: item.unit_price_cents,
-            unitCostCents: item.unit_cost_cents,
-          })),
-          unpaidInvoiceDueDates: quote.unpaidInvoiceDueDates,
-        },
-        utcDate(new Date()),
-      );
+      const evaluation = evaluateQuote(quoteFacts(quote), utcDate(new Date()));
       const request = quote.approvalRequest;
 
       return {

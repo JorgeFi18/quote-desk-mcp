@@ -4,6 +4,7 @@
  */
 import { type Kysely, sql } from "kysely";
 import type { QuoteStatus } from "../../domain/quote.ts";
+import type { QuoteFacts } from "../../domain/rules.ts";
 import type { Database } from "../schema.ts";
 
 export const PAGE_SIZE = 20;
@@ -62,8 +63,16 @@ export async function searchQuotes(
   return { quotes: page, nextAfterId: rows.length > PAGE_SIZE ? (page.at(-1)?.id ?? null) : null };
 }
 
-/** Undefined both for a missing quote and for another salesperson's. */
-export async function findQuote(db: Kysely<Database>, salespersonId: number, quoteId: number) {
+/**
+ * Undefined both for a missing quote and for another salesperson's. With `lock`, the quote row is
+ * locked until the transaction ends.
+ */
+export async function findQuote(
+  db: Kysely<Database>,
+  salespersonId: number,
+  quoteId: number,
+  { lock = false } = {},
+) {
   const quote = await db
     .selectFrom("quotes")
     .innerJoin("customers", "customers.id", "quotes.customer_id")
@@ -76,29 +85,57 @@ export async function findQuote(db: Kysely<Database>, salespersonId: number, quo
     ])
     .where("quotes.id", "=", quoteId)
     .where("quotes.salesperson_id", "=", salespersonId)
+    .$if(lock, (query) => query.forUpdate("quotes"))
     .executeTakeFirst();
   if (!quote) return undefined;
 
-  const [items, unpaid, approvalRequest] = await Promise.all([
-    db
-      .selectFrom("quote_items")
-      .select(["description", "quantity", "unit_price_cents", "unit_cost_cents"])
-      .where("quote_id", "=", quote.id)
-      .orderBy("id")
-      .execute(),
-    db
-      .selectFrom("invoices")
-      .select("due_date")
-      .where("customer_id", "=", quote.customer_id)
-      .where("paid_at", "is", null)
-      .execute(),
-    db
-      .selectFrom("approval_requests")
-      .select(["id", "status", "created_at"])
-      .where("quote_id", "=", quote.id)
-      .orderBy("id", "desc")
-      .limit(1)
-      .executeTakeFirst(),
-  ]);
+  // One at a time: inside a transaction they share a connection.
+  const items = await db
+    .selectFrom("quote_items")
+    .select(["description", "quantity", "unit_price_cents", "unit_cost_cents"])
+    .where("quote_id", "=", quote.id)
+    .orderBy("id")
+    .execute();
+  const unpaid = await db
+    .selectFrom("invoices")
+    .select("due_date")
+    .where("customer_id", "=", quote.customer_id)
+    .where("paid_at", "is", null)
+    .execute();
+  const approvalRequest = await db
+    .selectFrom("approval_requests")
+    .select(["id", "status", "created_at", "violations"])
+    .where("quote_id", "=", quote.id)
+    .orderBy("id", "desc")
+    .limit(1)
+    .executeTakeFirst();
   return { ...quote, items, unpaidInvoiceDueDates: unpaid.map((i) => i.due_date), approvalRequest };
+}
+
+/** What the approval rules need to know about a quote. */
+export function quoteFacts(quote: NonNullable<Awaited<ReturnType<typeof findQuote>>>): QuoteFacts {
+  return {
+    discountBps: quote.discount_bps,
+    items: quote.items.map((item) => ({
+      quantity: item.quantity,
+      unitPriceCents: item.unit_price_cents,
+      unitCostCents: item.unit_cost_cents,
+    })),
+    unpaidInvoiceDueDates: quote.unpaidInvoiceDueDates,
+  };
+}
+
+/** Only tells the audit log why a quote was not found. The client is never told. */
+export async function belongsToAnotherSalesperson(
+  db: Kysely<Database>,
+  salespersonId: number,
+  quoteId: number,
+): Promise<boolean> {
+  const other = await db
+    .selectFrom("quotes")
+    .select("id")
+    .where("id", "=", quoteId)
+    .where("salesperson_id", "!=", salespersonId)
+    .executeTakeFirst();
+  return other !== undefined;
 }

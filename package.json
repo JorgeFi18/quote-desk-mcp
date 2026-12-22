@@ -1,0 +1,35 @@
+{
+  "name": "quote-desk-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server that lets an AI client read quotes and submit them for approval, never approve them",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=26.12.1"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "check": "pnpm run \"/^(lint|typecheck|test|build)$/\""
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

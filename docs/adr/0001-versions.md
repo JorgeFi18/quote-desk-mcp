@@ -10,6 +10,7 @@ The project must run the same way on a clean clone, in Docker and in CI. The Nod
 |---|---|---|
 | Node.js | 26.13.0 | SDK needs >= 20; Inspector 2.20.0 needs ^22.23.4, ^24.22.1 or >= 26.12.1 |
 | pnpm | 12.30.1 | Pinned with `packageManager` |
+| TypeScript | 7.1.2 | With `@types/node` 26.6.12 |
 | MCP specification | 2026-07-28 | Current revision |
 | `@modelcontextprotocol/server` | 2.6.0 | Implements the 2026-07-28 specification |
 | `@modelcontextprotocol/express` | 2.0.3 | Needs server ^2.6.0 and Express 4.18+ or 5 |

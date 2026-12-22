@@ -62,8 +62,8 @@ describe("seed", () => {
     const first = await addQuote();
     await seed(test.db);
     const second = await addQuote();
-    expect(first.id).toBe(11);
-    expect(second.id).toBe(12);
+    expect(first.id).toBe(12);
+    expect(second.id).toBe(13);
   });
 
   it("is restored by a reset", async () => {
@@ -101,14 +101,15 @@ describe("seed", () => {
       )
       select id, array_remove(array[
         case when discount_bps > 1500 then 'discount' end,
-        case when (total - cost) * 100 < total * 10 then 'margin' end,
+        case when total > 0 and (total - cost) * 100 < total * 10 then 'margin' end,
+        case when total = 0 then 'zero' end,
         case when total > 2500000 then 'total' end,
         case when exists (
           select from invoices v where v.customer_id = totals.customer_id
             and v.paid_at is null and v.due_date < (now() at time zone 'utc')::date
         ) then 'overdue' end
       ], null) as broken
-      from totals where id <= 5 order by id
+      from totals where id <= 5 or id = 11 order by id
     `.execute(test.db);
     expect(rows.map((row) => row.broken)).toEqual([
       ["discount"],
@@ -116,6 +117,7 @@ describe("seed", () => {
       ["margin"],
       ["total"],
       ["overdue"],
+      ["zero"],
     ]);
 
     const acme = await test.db

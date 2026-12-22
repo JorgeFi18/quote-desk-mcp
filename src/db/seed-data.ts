@@ -155,4 +155,13 @@ export const quotes: SeedQuote[] = [
     discount_bps: 1700,
     items: [["Monitor 27in", 5, 30_000n, 18_000n]],
   },
+  // Zero total only: a free item. Added last so that earlier IDs do not move.
+  {
+    id: 11,
+    salesperson_id: 1,
+    customer_id: 2,
+    status: "draft",
+    discount_bps: 0,
+    items: [["Promotional docking station", 2, 0n, 6_500n]],
+  },
 ];

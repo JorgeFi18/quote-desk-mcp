@@ -25,10 +25,11 @@ A quote requires approval if any of these is true:
 - Margin < 10%
 - Total > USD 25,000
 - Customer has overdue invoices
+- Total is USD 0 on a quote that has items
 
 Definitions:
 - Each quote has one discount percentage, applied to the item subtotal.
-- Total = subtotal - discount. Margin = (total - cost) / total. USD only, no tax.
+- Total = subtotal - discount. Margin = (total - cost) / total. USD only, no tax. A zero total has no margin, so the margin rule does not apply to it.
 - An invoice is overdue if it is unpaid and its due date is before today (UTC).
 
 Statuses are `draft`, `pending_approval`, `approved` and `rejected`. A quote that violates no rule stays `draft`.

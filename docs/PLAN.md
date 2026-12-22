@@ -17,6 +17,7 @@ Source of truth for scope: `PRD.md`. "AC n" refers to its acceptance criteria.
 - Overdue = unpaid invoice with `due_date` before today (UTC).
 - Statuses: `draft`, `pending_approval`, `approved`, `rejected`. No tool sets the last two.
 - A clean quote stays `draft`.
+- A zero total on a quote with items violates its own rule, `zero_total`, and the margin rule is not evaluated. A quote without items violates neither.
 
 ### Tool behavior
 - All tools are listed for every valid token; scopes are checked on each call.
@@ -92,13 +93,13 @@ Depends on: T1
 - [x] Audit log stores the requested quote ID as length-limited text without a foreign key; never tokens or raw input.
 - [x] Tokens stored hashed. Demo tokens are clearly fake and documented.
 - [x] Seed is repeatable and never overwrites existing rows; `pnpm db:reset` restores the demo state.
-- [x] Seed covers two salespeople, one case per rule, one clean quote, every status, a token without `quotes:submit`, and the Acme quote at 18% discount.
+- [x] Seed covers two salespeople, one case per rule, one clean quote, every status, a zero-total quote, a token without `quotes:submit`, and the Acme quote at 18% discount.
 
 ### T3. Domain rules
 Depends on: T1
-- [ ] Pure function returns totals and all violated rules, using integer math only.
-- [ ] Unit tests at each boundary: exactly 15%, 10% and USD 25,000 pass; one step beyond violates. Plus overdue invoices, multiple violations and zero total.
-- [ ] Only `draft` can move to `pending_approval`.
+- [x] Pure function returns totals and all violated rules, using integer math only.
+- [x] Unit tests at each boundary: exactly 15%, 10% and USD 25,000 pass; one step beyond violates. Plus overdue invoices, multiple violations and the `zero_total` rule.
+- [x] Only `draft` can move to `pending_approval`.
 
 ### T4. Server, auth and errors (AC 6)
 Depends on: T2

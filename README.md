@@ -20,11 +20,28 @@ For development (Node 26, pnpm):
 ```sh
 nvm use
 pnpm install
+docker compose up -d db
 pnpm check
 pnpm dev
 ```
 
 Settings are optional; see [.env.example](.env.example).
+
+## Demo data
+The server creates its tables and seeds synthetic data at startup, without overwriting existing rows. To restore the demo state:
+
+```sh
+pnpm db:reset                                  # development
+docker compose exec app node dist/db/reset.js  # Docker
+```
+
+These tokens are fake and public, for local use only:
+
+| Token | Salesperson | Scopes |
+|---|---|---|
+| `demo-token-alice-not-a-secret` | Alice | `quotes:read`, `quotes:submit` |
+| `demo-token-alice-readonly-not-a-secret` | Alice | `quotes:read` |
+| `demo-token-bruno-not-a-secret` | Bruno | `quotes:read`, `quotes:submit` |
 
 ## Connecting a client
 Not available yet.

@@ -1,7 +1,14 @@
 import { createApp } from "./app.ts";
 import { loadConfig } from "./config.ts";
+import { createDb } from "./db/client.ts";
+import { migrate } from "./db/migrate.ts";
+import { seed } from "./db/seed.ts";
 
-const { HOST, PORT } = loadConfig(process.env);
+const { HOST, PORT, DATABASE_URL } = loadConfig(process.env);
+
+const db = createDb(DATABASE_URL);
+await migrate(db);
+await seed(db);
 
 const server = createApp().listen(PORT, HOST, (error) => {
   if (error) throw error;
@@ -9,5 +16,5 @@ const server = createApp().listen(PORT, HOST, (error) => {
 });
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
-  process.once(signal, () => server.close());
+  process.once(signal, () => server.close(() => db.destroy()));
 }

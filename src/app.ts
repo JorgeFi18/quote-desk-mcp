@@ -10,6 +10,7 @@ import { createTokenVerifier } from "./auth/verifier.ts";
 import type { Database } from "./db/schema.ts";
 import { createHandler } from "./mcp/server.ts";
 import type { Tool } from "./mcp/tool.ts";
+import { quoteTools } from "./mcp/tools/index.ts";
 
 /** A rejected request has no actor, so it goes to the server log and not to the audit log. */
 const logRejected: RequestHandler = (req, res, next) => {
@@ -28,7 +29,13 @@ const handleError: ErrorRequestHandler = (error, _req, res, next) => {
   res.status(status).json({ jsonrpc: "2.0", id: null, error: { code, message } });
 };
 
-export function createApp({ db, tools = [] }: { db: Kysely<Database>; tools?: Tool[] }): Express {
+interface AppOptions {
+  db: Kysely<Database>;
+  /** Replaced only by tests. */
+  tools?: Tool[];
+}
+
+export function createApp({ db, tools = quoteTools(db) }: AppOptions): Express {
   const app = express();
   app.disable("x-powered-by");
   // The server is for local use: reject other Host and Origin names (DNS rebinding).

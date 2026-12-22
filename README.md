@@ -2,7 +2,7 @@
 
 An MCP server that lets an AI client read a salesperson's sales quotes and submit them for approval, and never approve them. Northwind Supply and all its data are fictional.
 
-> Status: the server and authentication work; the MCP tools are not implemented yet. See [the plan](docs/PLAN.md).
+> Status: the read tools work; `submit_for_approval` is not implemented yet. See [the plan](docs/PLAN.md).
 
 ## Problem
 Salespeople need to know why quotes are stuck and move them forward. Giving an AI client unrestricted API access would let it read other people's data or bypass approval. See [the PRD](docs/PRD.md).
@@ -43,6 +43,14 @@ These tokens are fake and public, for local use only:
 | `demo-token-alice-readonly-not-a-secret` | Alice | `quotes:read` |
 | `demo-token-bruno-not-a-secret` | Bruno | `quotes:read`, `quotes:submit` |
 
+## Tools
+| Tool | Scope | What it does |
+|---|---|---|
+| `search_quotes` | `quotes:read` | Your quotes, newest first, 20 per page. Filters: customer, status, total. Pass `next_after_id` back as `after_id` |
+| `get_quote` | `quotes:read` | Line items, totals, violated rules, whether it can be submitted and its approval request |
+
+Amounts are USD cents and discounts are basis points (1800 = 18%).
+
 ## Connecting a client
 The server speaks MCP over HTTP at `http://127.0.0.1:3000/mcp` and needs one of the demo tokens above. It only accepts requests addressed to `localhost`.
 
@@ -61,7 +69,7 @@ npx @modelcontextprotocol/inspector@2.20.0 --cli http://127.0.0.1:3000/mcp --tra
 ```
 
 ## Demo
-Not available yet.
+Connect as Alice and ask: "Why is the Acme quote stuck?" The client finds it with `search_quotes`, reads it with `get_quote` and can answer that its 18% discount exceeds the 15% limit. Submitting it comes next.
 
 ## Limitations
 No OAuth: the server will use seeded test tokens and is meant for local use only.

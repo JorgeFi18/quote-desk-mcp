@@ -112,14 +112,14 @@ Depends on: T2
 
 ### T5. Read tools (AC 1, 6)
 Depends on: T3, T4
-- [ ] `search_quotes` and `get_quote` with input schemas.
-- [ ] `search_quotes` pages by `after_id`; tests cover exactly 20 and 21 results, the last page, filters across pages, and an `after_id` owned by another salesperson.
-- [ ] Require `quotes:read`.
-- [ ] Repository functions require a salesperson ID.
-- [ ] Another salesperson's quote returns the same error as a missing one.
-- [ ] Totals calculated in SQL match the domain function.
-- [ ] Integration tests against a real PostgreSQL.
-- [ ] `add-mcp-tool` skill written from the pattern these tools establish.
+- [x] `search_quotes` and `get_quote` with input schemas.
+- [x] `search_quotes` pages by `after_id`; tests cover exactly 20 and 21 results, the last page, filters across pages, and an `after_id` owned by another salesperson.
+- [x] Require `quotes:read`.
+- [x] Repository functions require a salesperson ID.
+- [x] Another salesperson's quote returns the same error as a missing one.
+- [x] Totals calculated in SQL match the domain function.
+- [x] Integration tests against a real PostgreSQL.
+- [x] `add-mcp-tool` skill written from the pattern these tools establish.
 
 ### T6. Submit and audit (AC 1-5, 7)
 Depends on: T5

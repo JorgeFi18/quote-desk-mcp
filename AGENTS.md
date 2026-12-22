@@ -24,7 +24,7 @@ Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
 - `src/domain/`: approval rules and state transitions. No I/O.
 - `src/db/`: migrations, seed, repositories.
 - `src/auth/`: tokens and scopes.
-- `src/mcp/`: server, tools, error mapping.
+- `src/mcp/`: server, tools, error mapping. Use the `add-mcp-tool` skill before adding or changing a tool.
 - `tests/unit/`, `tests/integration/`.
 
 ## Code conventions

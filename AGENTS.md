@@ -2,7 +2,7 @@
 
 MCP server that lets an AI client read a salesperson's quotes and submit them for approval, and never approve them.
 
-Each version has its own folder in `docs/` with a `PRD.md` (scope), a `PLAN.md` (tasks and decisions) and `adr/` (versions and reasons):
+Architecture: `docs/ARCHITECTURE.md`. Each version has its own folder in `docs/` with a `PRD.md` (scope), a `PLAN.md` (tasks and decisions) and `adr/` (versions and reasons):
 
 - `docs/001-MCP-Foundations/`: the MVP.
 - `docs/002-MCP-Improvements/`: next version. Do not start it until the MVP release (T7) is done.

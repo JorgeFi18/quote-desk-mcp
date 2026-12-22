@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "quote-desk": {
+      "type": "http",
+      "url": "${QUOTE_DESK_URL:-http://127.0.0.1:3000/mcp}",
+      "headers": {
+        "Authorization": "Bearer ${QUOTE_DESK_TOKEN:-demo-token-alice-not-a-secret}"
+      }
+    }
+  }
+}

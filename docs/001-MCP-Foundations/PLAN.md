@@ -137,10 +137,10 @@ Depends on: T5
 
 ### T7. Release (AC 8, 9)
 Depends on: T6
-- [ ] README: problem, setup, client connection, demo, limitations (including no OAuth).
-- [ ] `.mcp.json` example reads the token from an environment variable.
-- [ ] `ARCHITECTURE.md` with one diagram.
-- [ ] `AGENTS.md` and both skills reviewed against the final code; README explains the agent setup.
-- [ ] Demo runs end to end in Claude Code from a clean clone.
-- [ ] Short recording or screenshots.
-- [ ] Secret scan passes before the repository goes public.
+- [x] README: problem, setup, client connection, demo, limitations (including no OAuth).
+- [x] `.mcp.json` example reads the token from an environment variable.
+- [x] `ARCHITECTURE.md` with one diagram.
+- [x] `AGENTS.md` and both skills reviewed against the final code; README explains the agent setup.
+- [x] Demo runs end to end in Claude Code from a clean clone.
+- [x] Short recording or screenshots.
+- [x] Secret scan passes before the repository goes public.

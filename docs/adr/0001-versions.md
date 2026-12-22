@@ -15,6 +15,7 @@ The project must run the same way on a clean clone, in Docker and in CI. The Nod
 | `@modelcontextprotocol/server` | 2.6.0 | Implements the 2026-07-28 specification |
 | `@modelcontextprotocol/express` | 2.0.3 | Needs server ^2.6.0 and Express 4.18+ or 5 |
 | `@modelcontextprotocol/node` | 2.1.3 | Needs server ^2.6.0 |
+| `@modelcontextprotocol/client` | 2.6.0 | Tests only |
 | MCP Inspector | 2.20.0 | Development only |
 | PostgreSQL | 18.7 | Docker image `postgres:18.7-alpine` |
 

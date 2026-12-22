@@ -2,7 +2,7 @@
 
 An MCP server that lets an AI client read a salesperson's sales quotes and submit them for approval, and never approve them. Northwind Supply and all its data are fictional.
 
-> Status: scaffolding. The MCP tools are not implemented yet; see [the plan](docs/PLAN.md).
+> Status: the server and authentication work; the MCP tools are not implemented yet. See [the plan](docs/PLAN.md).
 
 ## Problem
 Salespeople need to know why quotes are stuck and move them forward. Giving an AI client unrestricted API access would let it read other people's data or bypass approval. See [the PRD](docs/PRD.md).
@@ -44,7 +44,21 @@ These tokens are fake and public, for local use only:
 | `demo-token-bruno-not-a-secret` | Bruno | `quotes:read`, `quotes:submit` |
 
 ## Connecting a client
-Not available yet.
+The server speaks MCP over HTTP at `http://127.0.0.1:3000/mcp` and needs one of the demo tokens above. It only accepts requests addressed to `localhost`.
+
+Claude Code:
+
+```sh
+claude mcp add --transport http quote-desk http://127.0.0.1:3000/mcp \
+  --header "Authorization: Bearer demo-token-alice-not-a-secret"
+```
+
+MCP Inspector:
+
+```sh
+npx @modelcontextprotocol/inspector@2.20.0 --cli http://127.0.0.1:3000/mcp --transport http \
+  --header "Authorization: Bearer demo-token-alice-not-a-secret" --method tools/list
+```
 
 ## Demo
 Not available yet.

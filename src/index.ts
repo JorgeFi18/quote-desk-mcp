@@ -10,7 +10,7 @@ const db = createDb(DATABASE_URL);
 await migrate(db);
 await seed(db);
 
-const server = createApp().listen(PORT, HOST, (error) => {
+const server = createApp({ db }).listen(PORT, HOST, (error) => {
   if (error) throw error;
   console.log(`Listening on http://${HOST}:${PORT}`);
 });

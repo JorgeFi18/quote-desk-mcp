@@ -2,7 +2,10 @@
 
 MCP server that lets an AI client read a salesperson's quotes and submit them for approval, and never approve them.
 
-Scope: `docs/PRD.md`. Tasks and decisions: `docs/PLAN.md`. Versions and reasons: `docs/adr/`.
+Each version has its own folder in `docs/` with a `PRD.md` (scope), a `PLAN.md` (tasks and decisions) and `adr/` (versions and reasons):
+
+- `docs/001-MCP-Foundations/`: the MVP.
+- `docs/002-MCP-Improvements/`: next version. Do not start it until the MVP release (T7) is done.
 
 ## Commands
 Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
@@ -47,6 +50,6 @@ Node 26 (`nvm use`), pnpm (version pinned in `package.json`).
 - No secrets in the repository. Demo tokens and credentials are clearly fake.
 
 ## Workflow
-- One task from `docs/PLAN.md` at a time; stop for review after each.
+- One task from the current version's `PLAN.md` at a time; stop for review after each.
 - Do not commit, push or open pull requests: the owner does. Leave changes uncommitted.
 - New behavior needs tests, including the failure path. Update docs when behavior or setup changes.

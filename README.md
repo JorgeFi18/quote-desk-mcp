@@ -2,10 +2,10 @@
 
 An MCP server that lets an AI client read a salesperson's sales quotes and submit them for approval, and never approve them. Northwind Supply and all its data are fictional.
 
-> Status: the read tools work; `submit_for_approval` is not implemented yet. See [the plan](docs/PLAN.md).
+> Status: all three tools work; release polish is still to come. See [the plan](docs/001-MCP-Foundations/PLAN.md).
 
 ## Problem
-Salespeople need to know why quotes are stuck and move them forward. Giving an AI client unrestricted API access would let it read other people's data or bypass approval. See [the PRD](docs/PRD.md).
+Salespeople need to know why quotes are stuck and move them forward. Giving an AI client unrestricted API access would let it read other people's data or bypass approval. See [the PRD](docs/001-MCP-Foundations/PRD.md).
 
 ## Setup
 With Docker:
@@ -48,6 +48,7 @@ These tokens are fake and public, for local use only:
 |---|---|---|
 | `search_quotes` | `quotes:read` | Your quotes, newest first, 20 per page. Filters: customer, status, total. Pass `next_after_id` back as `after_id` |
 | `get_quote` | `quotes:read` | Line items, totals, violated rules, whether it can be submitted and its approval request |
+| `submit_for_approval` | `quotes:submit` | Moves your draft to `pending_approval`. Safe to repeat. No tool can approve |
 
 Amounts are USD cents and discounts are basis points (1800 = 18%).
 
@@ -69,7 +70,14 @@ npx @modelcontextprotocol/inspector@2.20.0 --cli http://127.0.0.1:3000/mcp --tra
 ```
 
 ## Demo
-Connect as Alice and ask: "Why is the Acme quote stuck?" The client finds it with `search_quotes`, reads it with `get_quote` and can answer that its 18% discount exceeds the 15% limit. Submitting it comes next.
+Connect as Alice and ask: "Why is the Acme quote stuck?" The client finds it with `search_quotes`, reads it with `get_quote` and can answer that its 18% discount exceeds the 15% limit. Then ask "Submit it for approval": the quote moves to `pending_approval`.
+
+Every submit attempt, allowed or denied, is in the audit log:
+
+```sh
+docker compose exec db psql -U quote_desk -d quote_desk \
+  -c "select occurred_at, salesperson_id, requested_quote_id, outcome, reason from audit_log order by id desc limit 10"
+```
 
 ## Limitations
 No OAuth: the server will use seeded test tokens and is meant for local use only.
